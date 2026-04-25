@@ -5,8 +5,8 @@ COPY pom.xml .
 COPY src ./src
 RUN mvn clean package -DskipTests
 
-# Stage 2 — Run
-FROM eclipse-temurin:17-jre-alpine
+# Stage 2 — Run (✅ ARM64 compatible)
+FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
 COPY --from=builder /app/target/my-java-app-1.0-SNAPSHOT.jar app.jar
 EXPOSE 8080
